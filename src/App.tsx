@@ -16,7 +16,6 @@ import { GiftCardsPage } from './pages/GiftCardsPage';
 import { FAQPage } from './pages/FAQPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { AdminPortalPage } from './pages/AdminPortalPage';
 
 // Scroll to top helper on navigation
 function ScrollToTop() {
@@ -55,7 +54,6 @@ export function AppContent() {
             <Route path="/regalos" element={<GiftCardsPage />} />
             <Route path="/preguntas" element={<FAQPage />} />
             <Route path="/contacto" element={<ContactPage />} />
-            <Route path="/admin" element={<AdminPortalPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>

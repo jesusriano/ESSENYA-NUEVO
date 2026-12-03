@@ -148,7 +148,7 @@ export const Footer: React.FC = () => {
             <span>•</span>
             <Link to="/cobertura" className="hover:underline">CDMX</Link>
           </div>
-          <span className="font-bold text-[#2D2926]">© {new Date().getFullYear()} ESSENYA SPA</span>
+          <span className="font-bold text-[#2D2926]">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> ESSENYA SPA</span>
         </div>
       </div>
     </footer>

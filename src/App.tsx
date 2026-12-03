@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { BookingModal } from './components/modals/BookingModal';
+import { SeoHead } from './components/common/SeoHead';
 import { RouteTracker } from './components/common/RouteTracker';
 import { abrirReserva } from './utils/booking';
 
@@ -13,6 +14,7 @@ import { AboutPage } from './pages/AboutPage';
 import { GiftCardsPage } from './pages/GiftCardsPage';
 import { FAQPage } from './pages/FAQPage';
 import { ContactPage } from './pages/ContactPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { AdminPortalPage } from './pages/AdminPortalPage';
 
 // Scroll to top helper on navigation
@@ -33,10 +35,12 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+/** Contenido sin router: el navegador usa BrowserRouter y la compilación usa StaticRouter. */
+export function AppContent() {
   return (
-    <Router>
+    <>
       <ScrollToTop />
+      <SeoHead />
       <RouteTracker />
       <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1E2923] font-sans antialiased">
         <Navbar onOpenBookingModal={() => abrirReserva()} />
@@ -51,7 +55,7 @@ export default function App() {
             <Route path="/preguntas" element={<FAQPage />} />
             <Route path="/contacto" element={<ContactPage />} />
             <Route path="/admin" element={<AdminPortalPage />} />
-            <Route path="*" element={<HomePage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
 
@@ -60,6 +64,14 @@ export default function App() {
         {/* Único modal de reserva del sitio: lo abre cualquier botón "Reservar" */}
         <BookingModal />
       </div>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <AppContent />
     </Router>
   );
 }

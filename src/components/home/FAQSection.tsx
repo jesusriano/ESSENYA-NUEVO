@@ -72,11 +72,10 @@ export const FAQSection: React.FC = () => {
                   />
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 pb-5 pt-2 text-xs text-gray-600 leading-relaxed border-t border-subtle bg-[#F9F6F2]">
-                    {faq.answer}
-                  </div>
-                )}
+                {/* Siempre en el HTML (oculta si está cerrada) para que los buscadores la lean */}
+                <div hidden={!isOpen} className="px-5 pb-5 pt-2 text-xs text-gray-600 leading-relaxed border-t border-subtle bg-[#F9F6F2]">
+                  {faq.answer}
+                </div>
               </div>
               </Reveal>
             );

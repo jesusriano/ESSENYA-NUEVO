@@ -46,7 +46,6 @@ export const PAGES: Record<string, PageSeo> = {
     description: 'Contacta a ESSENYA para reservar un masaje a domicilio en CDMX, resolver dudas o pedir servicio para grupos y eventos corporativos.',
     index: true,
   },
-  '/admin': { title: 'Administración | ESSENYA', description: '', index: false },
 };
 
 export const NOT_FOUND: PageSeo = { title: 'Página no encontrada | ESSENYA', description: '', index: false };

@@ -27,6 +27,7 @@ class VoiceRecorderService {
   private onStatusChange?: (isRecording: boolean, seconds: number) => void;
 
   constructor() {
+    if (typeof window === 'undefined') return; // generación de HTML al compilar
     // Listen for online/offline events to sync pending recordings
     window.addEventListener('online', () => {
       this.syncPendingRecordings();

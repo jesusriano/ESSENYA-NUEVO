@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { BookingModal } from './components/modals/BookingModal';
+import { WhatsAppButton } from './components/common/WhatsAppButton';
 import { SeoHead } from './components/common/SeoHead';
 import { RouteTracker } from './components/common/RouteTracker';
 import { abrirReserva } from './utils/booking';
@@ -60,6 +61,8 @@ export function AppContent() {
         </div>
 
         <Footer />
+
+        <WhatsAppButton />
 
         {/* Único modal de reserva del sitio: lo abre cualquier botón "Reservar" */}
         <BookingModal />

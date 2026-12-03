@@ -86,7 +86,7 @@ export const ServicesCatalog: React.FC<ServicesCatalogProps> = ({ onSelectServic
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#120E0D]">
                   <img
                     src={service.image}
-                    alt={service.title}
+                    alt={`${service.title} a domicilio en CDMX`}
                     loading="lazy"
                     decoding="async"
                     className={`h-full w-full transition-transform duration-[1400ms] ease-out group-hover:scale-105 ${service.imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}

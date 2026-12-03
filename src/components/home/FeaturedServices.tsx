@@ -31,7 +31,7 @@ const CoverTile: React.FC<TileProps> = ({ service, onSelectDetail, featured = fa
   >
     <img
       src={service.image}
-      alt={service.title}
+      alt={`${service.title} a domicilio en CDMX`}
       loading="lazy"
       decoding="async"
       className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
@@ -101,7 +101,7 @@ const PosterTile: React.FC<TileProps> = ({ service, onSelectDetail, featured = f
     <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#120E0D] p-4 sm:p-6">
       <img
         src={service.image}
-        alt={service.title}
+        alt={`${service.title} a domicilio en CDMX`}
         loading="lazy"
         decoding="async"
         className="max-h-full w-auto max-w-full object-contain transition-transform duration-[1400ms] ease-out group-hover:scale-[1.02]"

@@ -31,7 +31,8 @@ interface EventDef {
 
 /** Catálogo de eventos: la única lista que hay que tocar para agregar uno nuevo. */
 export const EVENTS = {
-  pageview:          { meta: 'PageView', ga: { name: 'page_view' } },
+  // Solo Meta: GA4 ya cuenta los cambios de página con su medición mejorada (historial del navegador).
+  pageview:          { meta: 'PageView' },
   abrir_reserva:     { metaCustom: 'AbrirReserva', ga: { name: 'select_content', params: { content_type: 'reserva' } } },
   reserva_whatsapp:  { meta: 'Lead', ga: { name: 'generate_lead', params: { channel: 'whatsapp_reserva' } } },
   clic_reservar:     { meta: 'Lead', ga: { name: 'clic_reservar' } },

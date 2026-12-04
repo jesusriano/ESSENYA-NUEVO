@@ -204,3 +204,21 @@
     transition-duration: 150ms, 150ms, 150ms, 150ms, 150ms, 700ms;
   }
 }
+
+/* Botón de WhatsApp: un halo verde que late. Se apaga si la persona pidió menos movimiento. */
+@keyframes whatsapp-halo {
+  0% { transform: scale(1); opacity: 0.6; }
+  75%, 100% { transform: scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-pulse::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    background: #25d366;
+    pointer-events: none;
+    animation: whatsapp-halo 2s ease-out infinite;
+  }
+}
